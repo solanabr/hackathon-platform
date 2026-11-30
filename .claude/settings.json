@@ -181,7 +181,36 @@
       "mcp__*__deploy_to_vercel",
       "mcp__*__get_project_env",
       "mcp__*__filter_project_envs",
-      "mcp__*__get_shared_env_var"
+      "mcp__*__get_shared_env_var",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/.mcp.json)",
+      "Edit(/.git/config)",
+      "Edit(/.git/hooks/**)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude/settings.local.json)",
+      "Read(//**/.env)",
+      "Read(//**/.env.local)",
+      "Read(//**/.env.*.local)",
+      "Read(//**/.env.production*)",
+      "Read(//**/.env.development*)",
+      "Read(//**/.env.staging*)",
+      "Read(//**/.env.test*)",
+      "Read(//**/.dev.vars)",
+      "Read(//**/.dev.vars.local)",
+      "Read(//**/.dev.vars.*.local)",
+      "Read(//**/.dev.vars.production*)",
+      "Read(//**/.dev.vars.staging*)",
+      "Read(//**/.dev.vars.test*)",
+      "Read(//**/.dev.vars.e2e-backup)",
+      "Read(//**/deploy-secrets.env)",
+      "Read(~/.config/gh/hosts.yml)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)",
+      "Read(//**/com.vercel.cli/auth.json)",
+      "Read(~/.supabase/access-token)",
+      "Read(~/.config/solana/id.json)"
     ]
   },
   "hooks": {
@@ -191,18 +220,29 @@
         "hooks": [
           {
             "type": "command",
-            "command": "out=$(node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\") && [ -n \"$out\" ] && printf '%s' \"$out\" || { echo 'Guard hook failed to run; refusing the call.' >&2; exit 2; }",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/stbr-guard/guard.mjs\" --repo hackathon-platform",
             "timeout": 20,
             "onFailure": "block"
           }
         ]
       },
       {
-        "matcher": "Read|Grep|Glob|Edit|Write|MultiEdit|NotebookEdit",
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
         "hooks": [
           {
             "type": "command",
-            "command": "out=$(node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\") && [ -n \"$out\" ] && printf '%s' \"$out\" || { echo 'Guard hook failed to run; refusing the call.' >&2; exit 2; }",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/stbr-guard/guard.mjs\" --repo hackathon-platform",
+            "timeout": 20,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/stbr-guard/guard.mjs\" --repo hackathon-platform",
             "timeout": 20,
             "onFailure": "block"
           }
@@ -213,7 +253,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "out=$(node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\") && [ -n \"$out\" ] && printf '%s' \"$out\" || { echo 'Guard hook failed to run; refusing the call.' >&2; exit 2; }",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/stbr-guard/guard.mjs\" --repo hackathon-platform",
             "timeout": 20,
             "onFailure": "block"
           }
