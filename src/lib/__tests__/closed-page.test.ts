@@ -153,13 +153,17 @@ describe("middleware", () => {
     "/relay-hx9/static/array.js",
     "/sentry-tunnel",
     "/_next/static/chunks/main.js",
-    "/brand/logo.svg",
+    "/branding",
     "/icon.png",
   ])("runs for %s", (url) => {
     expect(unstable_doesMiddlewareMatch({ config, url })).toBe(true);
   });
 
-  it("leaves favicon.ico alone", () => {
-    expect(unstable_doesMiddlewareMatch({ config, url: "/favicon.ico" })).toBe(false);
+  it.each([
+    "/favicon.ico",
+    "/brand/stbr/logo/horizontal-email.png",
+    "/brand/events/solana-light.png",
+  ])("leaves %s alone", (url) => {
+    expect(unstable_doesMiddlewareMatch({ config, url })).toBe(false);
   });
 });
