@@ -57,9 +57,9 @@ describe.each(STATIC_PAGES)("the static %s page", (_name, html) => {
     expect(html).not.toMatch(/<link\b|<img\b|<iframe\b|\bsrc=|url\(|@import/i);
   });
 
-  it("links only to the two policies, the closed page, mail and superteam.com.br", () => {
+  it("links only to the two policies, the closed page, mail and the member portal", () => {
     for (const href of hrefs(html)) {
-      expect(["/", "/privacidade", "/termos", "mailto:contato@superteam.com.br", "https://superteam.com.br"]).toContain(href);
+      expect(["/", "/privacidade", "/termos", "mailto:contato@superteam.com.br", "https://member.superteam.com.br"]).toContain(href);
     }
   });
 });
@@ -67,9 +67,9 @@ describe.each(STATIC_PAGES)("the static %s page", (_name, html) => {
 describe("closedPageHtml", () => {
   const html = closedPageHtml();
 
-  it("shows the closing title and links to Superteam Brasil", () => {
+  it("shows the closing title and links to the member portal", () => {
     expect(html).toContain("<h1>O Hackathon da Superteam Brasil foi encerrado</h1>");
-    expect(html).toContain('<a href="https://superteam.com.br">Conheça a Superteam Brasil</a>');
+    expect(html).toContain('<a href="https://member.superteam.com.br">Entrar no portal de membros da Superteam Brasil</a>');
   });
 
   it("has a footer that links to the privacy policy and the terms", () => {

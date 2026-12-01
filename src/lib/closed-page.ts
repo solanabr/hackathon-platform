@@ -59,7 +59,7 @@ export function closedPageHtml(): string {
     `<main>
 <h1>${CLOSED_TITLE}</h1>
 <p>Inscrições, times e envios desta plataforma estão encerrados. Obrigado a todo mundo que participou.</p>
-<a href="https://superteam.com.br">Conheça a Superteam Brasil</a>
+<a href="https://member.superteam.com.br">Entrar no portal de membros da Superteam Brasil</a>
 </main>`,
     POLICY_LINKS,
   );
